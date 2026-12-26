@@ -1,0 +1,5 @@
+{
+  "name": "Group Policy editors outside Tier Zero",
+  "description": "Control rights · Critical. Non-Tier Zero principals who can edit a group policy object. Change: Remove GenericAll, GenericWrite, WriteDacl, WriteOwner, and Owns from the GPO.",
+  "query": "MATCH p = (n:Base)-[:GenericAll|GenericWrite|WriteDacl|WriteOwner|Owns]->(g:GPO)\nWHERE NOT n:Tag_Tier_Zero\nRETURN p\nLIMIT 300"
+}

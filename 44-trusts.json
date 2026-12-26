@@ -1,0 +1,5 @@
+{
+  "name": "Domain trusts and the direction of access",
+  "description": "Trusts · Info. TrustedBy edges. The first domain is trusted. Principals from it can be granted access in the second domain. Change: Confirm each trust is still required. Remove trusts left from migrations.",
+  "query": "MATCH (trusted:Domain)-[r:TrustedBy]->(trusting:Domain)\nRETURN trusted.name AS trustedDomain, trusting.name AS trustingDomain,\n       r.trusttype AS trustType, r.sidfiltering AS sidFiltering\nLIMIT 100"
+}

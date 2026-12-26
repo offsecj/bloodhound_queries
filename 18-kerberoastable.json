@@ -1,0 +1,5 @@
+{
+  "name": "Enabled accounts with a service principal name",
+  "description": "Kerberos · High. Enabled users that have an SPN, excluding krbtgt and accounts marked as managed or group managed service accounts. Change: Move the service to a gMSA.",
+  "query": "MATCH (u:User)\nWHERE u.hasspn = true\n  AND u.enabled = true\n  AND NOT u.objectid ENDS WITH '-502'\n  AND coalesce(u.gmsa, false) = false\n  AND coalesce(u.msa, false) = false\nRETURN u.name AS name, u.domain AS domain, u:Tag_Tier_Zero AS tierZero,\n       coalesce(u.admincount, false) AS adminCount, u.pwdlastset AS pwdLastSet\nORDER BY tierZero DESC, adminCount DESC, u.name\nLIMIT 1000"
+}

@@ -1,0 +1,5 @@
+{
+  "name": "Privileged accounts set to never expire",
+  "description": "Account hygiene · High. Enabled Tier Zero users, and other users with adminCount, whose password is set to never expire. Change: Turn off “password never expires” on human admin accounts and put them on the privileged rotation schedule.",
+  "query": "MATCH (u:User)\nWHERE u.enabled = true\n  AND u.pwdneverexpires = true\n  AND (u:Tag_Tier_Zero OR coalesce(u.admincount, false) = true)\nRETURN u.name AS name, u.domain AS domain, u:Tag_Tier_Zero AS tierZero, u.pwdlastset AS pwdLastSet\nORDER BY tierZero DESC, u.name\nLIMIT 300"
+}

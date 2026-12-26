@@ -1,0 +1,5 @@
+{
+  "name": "Write account restrictions on Tier Zero",
+  "description": "Control rights · High. Non-Tier Zero principals with WriteAccountRestrictions on a Tier Zero object. Change: Remove the access-control entry from the Tier Zero object.",
+  "query": "MATCH p = (n:Base)-[:WriteAccountRestrictions]->(t:Tag_Tier_Zero)\nWHERE NOT n:Tag_Tier_Zero AND n <> t\nRETURN p\nLIMIT 200"
+}

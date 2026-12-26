@@ -1,0 +1,5 @@
+{
+  "name": "Computers running the WebClient service",
+  "description": "Hosts · Medium. Enabled computers where the collector saw the WebClient service running. Change: Stop and disable WebClient on servers and domain controllers.",
+  "query": "MATCH (c:Computer)\nWHERE c.enabled = true\n  AND c.webclientrunning = true\nRETURN c.name AS name, c.domain AS domain, c.operatingsystem AS os, coalesce(c.isdc, false) AS domainController\nORDER BY domainController DESC, c.name\nLIMIT 500"
+}

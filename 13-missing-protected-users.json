@@ -1,0 +1,5 @@
+{
+  "name": "Tier Zero users missing from Protected Users",
+  "description": "Tier Zero · High. Enabled Tier Zero users that are not members of Protected Users. The krbtgt account is excluded. Change: Add interactive Tier Zero users to Protected Users and confirm their applications still work. Protected Users is not compatible with NTLM-only apps.",
+  "query": "MATCH (u:User:Tag_Tier_Zero)\nWHERE u.enabled = true\n  AND NOT u.objectid ENDS WITH '-502'\n  AND NOT EXISTS {\n    MATCH (u)-[:MemberOf*1..]->(g:Group)\n    WHERE g.objectid ENDS WITH '-525'\n  }\nRETURN u.name AS name, u.domain AS domain, coalesce(u.gmsa, false) AS gmsa\nORDER BY u.name\nLIMIT 500"
+}

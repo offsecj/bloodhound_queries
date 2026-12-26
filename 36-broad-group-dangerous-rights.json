@@ -1,0 +1,5 @@
+{
+  "name": "Dangerous rights held by groups that mean everyone",
+  "description": "Control rights · Critical. Domain Users, Everyone, Authenticated Users, Users, or Pre-Windows 2000 Compatible Access has a control right, directly or through one or two nested groups. Change: Delete the access-control entry rather than trying to “secure” the broad group.",
+  "query": "MATCH (g:Group)\nWHERE g.objectid ENDS WITH '-513'\n   OR g.objectid ENDS WITH '-S-1-5-11'\n   OR g.objectid ENDS WITH '-S-1-1-0'\n   OR g.objectid ENDS WITH '-S-1-5-32-545'\n   OR g.objectid ENDS WITH '-S-1-5-32-554'\nMATCH p = (g)-[:MemberOf*0..2]->(n)-[:Owns|WriteDacl|WriteOwner|GenericAll|GenericWrite|ForceChangePassword|AllExtendedRights|AddMember|AddKeyCredentialLink|WriteSPN|AddAllowedToAct|WriteAccountRestrictions]->(t:Base)\nWHERE g <> t AND n <> t\nRETURN p\nLIMIT 400"
+}

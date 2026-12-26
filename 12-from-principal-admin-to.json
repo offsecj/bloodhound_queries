@@ -1,0 +1,5 @@
+{
+  "name": "Computers where one account is a local admin",
+  "description": "Hosts · High. Computers the named principal can administer, including through nested groups. Change: Replace broad local-admin groups with a per-tier or per-site group.",
+  "query": "MATCH (b:Base)\nWHERE toLower(b.samaccountname) = toLower('CHANGE_ME')\nMATCH (b)-[:MemberOf*0..5]->(n)-[:AdminTo]->(c:Computer)\nRETURN DISTINCT b.name AS principal, c.name AS computer, c.operatingsystem AS os,\n       coalesce(c.isdc, false) AS domainController\nORDER BY domainController DESC, computer\nLIMIT 500"
+}

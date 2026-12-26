@@ -1,0 +1,5 @@
+{
+  "name": "Accounts that do not require pre-authentication",
+  "description": "Kerberos · High. Enabled users with “do not require Kerberos preauthentication”. Change: Clear “Do not require Kerberos preauthentication”.",
+  "query": "MATCH (u:User)\nWHERE u.dontreqpreauth = true\n  AND u.enabled = true\nRETURN u.name AS name, u.domain AS domain, u:Tag_Tier_Zero AS tierZero,\n       u.pwdlastset AS pwdLastSet, u.description AS description\nORDER BY tierZero DESC, u.name\nLIMIT 300"
+}

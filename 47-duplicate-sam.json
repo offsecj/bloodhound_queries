@@ -1,0 +1,5 @@
+{
+  "name": "The same username in two domains",
+  "description": "Trusts · Medium. Users that share a samAccountName across domains in this graph. Change: Rename or disable the unintended account.",
+  "query": "MATCH (a:User), (b:User)\nWHERE a.samaccountname = b.samaccountname\n  AND a.objectid < b.objectid\n  AND toLower(a.domain) <> toLower(b.domain)\nRETURN a.name AS first, b.name AS second, a.samaccountname AS sam\nORDER BY sam\nLIMIT 200"
+}

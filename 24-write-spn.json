@@ -1,0 +1,5 @@
+{
+  "name": "Write rights on accounts that have no SPN",
+  "description": "Kerberos · High. Ordinary principals who can write an account that does not currently have an SPN. Change: Remove GenericWrite, GenericAll, and WriteSPN from help-desk and “all users” groups.",
+  "query": "MATCH p = (n:Base)-[:WriteSPN|GenericWrite|GenericAll]->(u:User)\nWHERE u.enabled = true\n  AND NOT n:Tag_Tier_Zero\n  AND n <> u\n  AND coalesce(u.hasspn, false) = false\n  AND NOT u.objectid ENDS WITH '-502'\n  AND coalesce(u.gmsa, false) = false\n  AND coalesce(u.msa, false) = false\nRETURN p\nLIMIT 300"
+}

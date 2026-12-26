@@ -1,0 +1,5 @@
+{
+  "name": "Enabled computers on unsupported Windows versions",
+  "description": "Hosts · Medium. Enabled computers reporting Windows XP, 7, 8, Server 2003, Server 2008, or Server 2012, including R2 releases. Change: Isolate or decommission the host. Do not leave an unsupported operating system in a privileged group or as a delegation target.",
+  "query": "MATCH (c:Computer)\nWHERE c.enabled = true\n  AND c.operatingsystem IS NOT NULL\n  AND (\n    toLower(c.operatingsystem) CONTAINS 'windows xp'\n    OR toLower(c.operatingsystem) CONTAINS 'windows 7'\n    OR toLower(c.operatingsystem) CONTAINS 'windows 8'\n    OR toLower(c.operatingsystem) CONTAINS 'server 2003'\n    OR toLower(c.operatingsystem) CONTAINS 'server 2008'\n    OR toLower(c.operatingsystem) CONTAINS 'server 2012'\n  )\nRETURN c.name AS name, c.domain AS domain, c.operatingsystem AS os, coalesce(c.isdc, false) AS domainController\nORDER BY domainController DESC, os, name\nLIMIT 500"
+}

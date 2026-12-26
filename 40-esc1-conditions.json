@@ -1,0 +1,5 @@
+{
+  "name": "Published templates that match ESC1 conditions",
+  "description": "Certificates · Critical. Non-Tier Zero principals who can enroll in a published template that allows the enrollee to supply the subject, enables authentication, skips manager approval, and does not require extra signatures. Change: Disable “Supply in the request” on the template.",
+  "query": "MATCH p = (n:Base)-[:Enroll|AllExtendedRights|GenericAll]->(ct:CertTemplate)-[:PublishedTo]->(:EnterpriseCA)\nWHERE ct.enrolleesuppliessubject = true\n  AND ct.authenticationenabled = true\n  AND coalesce(ct.requiresmanagerapproval, false) = false\n  AND (coalesce(ct.authorizedsignatures, 0) = 0 OR ct.schemaversion = 1)\n  AND NOT n:Tag_Tier_Zero\nRETURN p\nLIMIT 200"
+}

@@ -1,0 +1,5 @@
+{
+  "name": "Tier Zero users that can still be delegated",
+  "description": "Tier Zero · High. Enabled Tier Zero users that do not have “account is sensitive and cannot be delegated”. Change: Set “Account is sensitive and cannot be delegated” on Tier Zero user accounts.",
+  "query": "MATCH (u:User:Tag_Tier_Zero)\nWHERE u.enabled = true\n  AND NOT u.objectid ENDS WITH '-502'\n  AND coalesce(u.sensitive, false) = false\nRETURN u.name AS name, u.domain AS domain, coalesce(u.gmsa, false) AS gmsa\nORDER BY u.name\nLIMIT 500"
+}

@@ -1,0 +1,5 @@
+{
+  "name": "Pre-authentication disabled, with a path to Tier Zero",
+  "description": "Kerberos · Critical. Enabled users that do not require pre-authentication and can reach Tier Zero. Change: Clear the pre-authentication flag and rotate the password.",
+  "query": "MATCH (u:User)\nWHERE u.dontreqpreauth = true\n  AND u.enabled = true\nMATCH p = shortestPath((u)-[:AD_ATTACK_PATHS*1..6]->(t:Tag_Tier_Zero))\nWHERE u <> t\nRETURN p\nLIMIT 100"
+}

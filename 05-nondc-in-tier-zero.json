@@ -1,0 +1,5 @@
+{
+  "name": "Computers that are not domain controllers, sitting in Tier Zero",
+  "description": "Tier Zero · Critical. A member server or workstation is nested into a Tier Zero group. Change: Remove the computer from the privileged group.",
+  "query": "MATCH p = (c:Computer)-[:MemberOf*1..]->(g:Group:Tag_Tier_Zero)\nWHERE coalesce(c.isdc, false) = false\nRETURN p\nLIMIT 200"
+}

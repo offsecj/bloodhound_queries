@@ -1,0 +1,5 @@
+{
+  "name": "Paths from one account to Tier Zero",
+  "description": "Tier Zero · High. Every shortest attack-path from a samAccountName you name to Tier Zero. Change: Treat each edge the way you treat the matching query in this list: remove the ACL, the delegation, or the group membership.",
+  "query": "MATCH (b:Base)\nWHERE toLower(b.samaccountname) = toLower('CHANGE_ME')\nMATCH p = allShortestPaths((b)-[:AD_ATTACK_PATHS*1..6]->(t:Tag_Tier_Zero))\nWHERE b <> t\nRETURN p\nLIMIT 100"
+}

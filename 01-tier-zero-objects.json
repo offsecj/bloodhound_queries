@@ -1,0 +1,5 @@
+{
+  "name": "Everything BloodHound marked Tier Zero",
+  "description": "Tier Zero · Info. Lists every object the graph currently treats as Tier Zero. This is the map the later queries measure against. Change: Walk the list with the identity team and confirm each object is supposed to be able to take the domain.",
+  "query": "MATCH (n:Tag_Tier_Zero)\nRETURN n.name AS name, labels(n) AS kinds, n.enabled AS enabled, n.domain AS domain\nORDER BY kinds, name\nLIMIT 1000"
+}

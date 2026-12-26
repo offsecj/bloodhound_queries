@@ -1,0 +1,5 @@
+{
+  "name": "Delegated MSA objects writable from outside Tier Zero",
+  "description": "Hosts · Critical. Non-Tier Zero write rights on a computer object that has msDS-DelegatedMSAState set. Change: Limit who can create delegated MSAs, and who can write existing ones, to Tier Zero.",
+  "query": "MATCH p = (n:Base)-[:WriteDacl|Owns|GenericAll|GenericWrite|WriteOwner]->(c:Computer)\nWHERE c.`msds-delegatedmsastate` IS NOT NULL\n  AND NOT n:Tag_Tier_Zero\nRETURN p\nLIMIT 100"
+}

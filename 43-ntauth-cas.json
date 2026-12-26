@@ -1,0 +1,5 @@
+{
+  "name": "Certificate authorities trusted for authentication",
+  "description": "Certificates · Info. Enterprise CAs in the NTAuth store for a domain. Certificates from these CAs can be used to log on. Change: Remove CAs that are decommissioned, unpatched, or operated by a team that does not run Tier Zero.",
+  "query": "MATCH (ca:EnterpriseCA)-[:TrustedForNTAuth]->(:NTAuthStore)-[:NTAuthStoreFor]->(d:Domain)\nRETURN ca.name AS ca, d.name AS domain\nLIMIT 100"
+}

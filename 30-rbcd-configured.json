@@ -1,0 +1,5 @@
+{
+  "name": "Resource-based constrained delegation already set",
+  "description": "Delegation · High. Principals listed in a computer’s msDS-AllowedToActOnBehalfOfOtherIdentity. Change: Confirm each entry with the service owner. Remove entries that have no current service.",
+  "query": "MATCH p = (n:Base)-[:AllowedToAct]->(c:Computer)\nRETURN p\nLIMIT 300"
+}

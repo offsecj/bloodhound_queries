@@ -1,0 +1,5 @@
+{
+  "name": "SQL admin rights held outside Tier Zero",
+  "description": "Hosts · High. SQLAdmin edges from a principal that is not Tier Zero. Change: Remove sysadmin from broad groups. Grant it to a named DBA group whose accounts do not also browse the internet.",
+  "query": "MATCH p = (n:Base)-[:SQLAdmin]->(c:Computer)\nWHERE NOT n:Tag_Tier_Zero\nRETURN p\nLIMIT 200"
+}

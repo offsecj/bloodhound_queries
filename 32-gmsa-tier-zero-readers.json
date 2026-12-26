@@ -1,0 +1,5 @@
+{
+  "name": "Tier Zero gMSA passwords readable from outside",
+  "description": "Delegation · Critical. A non-Tier Zero principal can read the password of a Tier Zero group managed service account. Change: Shrink PrincipalsAllowedToRetrieveManagedPassword to the computer accounts that run the service.",
+  "query": "MATCH p = (n:Base)-[:ReadGMSAPassword]->(u:User:Tag_Tier_Zero)\nWHERE NOT n:Tag_Tier_Zero\nRETURN p\nLIMIT 200"
+}

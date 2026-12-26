@@ -1,0 +1,5 @@
+{
+  "name": "Domain Users or Authenticated Users can enroll",
+  "description": "Certificates · High. A published certificate template grants Enroll, AllExtendedRights, or GenericAll to Domain Users, Authenticated Users, or Everyone. Change: Remove Enroll from Domain Users, Authenticated Users, and Everyone.",
+  "query": "MATCH (g:Group)\nWHERE g.objectid ENDS WITH '-513'\n   OR g.objectid ENDS WITH '-S-1-5-11'\n   OR g.objectid ENDS WITH '-S-1-1-0'\nMATCH p = (g)-[:Enroll|AllExtendedRights|GenericAll]->(ct:CertTemplate)-[:PublishedTo]->(:EnterpriseCA)\nRETURN p\nLIMIT 300"
+}

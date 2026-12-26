@@ -1,0 +1,5 @@
+{
+  "name": "Delegation aimed at a Tier Zero computer",
+  "description": "Delegation · Critical. A non-Tier Zero principal is allowed to delegate to a Tier Zero computer. Change: Remove the delegation entry. Services on domain controllers should not be delegation targets for ordinary application accounts.",
+  "query": "MATCH p = (n:Base)-[:AllowedToDelegate]->(c:Computer:Tag_Tier_Zero)\nWHERE NOT n:Tag_Tier_Zero\nRETURN p\nLIMIT 200"
+}

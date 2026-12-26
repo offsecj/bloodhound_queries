@@ -1,0 +1,5 @@
+{
+  "name": "Schema version 1 templates that allow a supplied subject",
+  "description": "Certificates · High. Published version-1 templates with enrollee-supplied subject and no manager approval. Change: Supersede the version 1 template with a version 2 or later template that does not allow subject supply.",
+  "query": "MATCH (ct:CertTemplate)-[:PublishedTo]->(ca:EnterpriseCA)\nWHERE ct.schemaversion = 1\n  AND ct.enrolleesuppliessubject = true\n  AND coalesce(ct.requiresmanagerapproval, false) = false\nRETURN ct.name AS template, ca.name AS ca, ct.ekus AS ekus, ct.authenticationenabled AS clientAuth\nLIMIT 100"
+}

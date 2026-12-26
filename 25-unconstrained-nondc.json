@@ -1,0 +1,5 @@
+{
+  "name": "Unconstrained delegation on servers that are not domain controllers",
+  "description": "Delegation · Critical. Enabled computers, other than domain controllers, that are trusted for unconstrained Kerberos delegation. Change: Turn unconstrained delegation off.",
+  "query": "MATCH (c:Computer)\nWHERE c.unconstraineddelegation = true\n  AND c.enabled = true\n  AND coalesce(c.isdc, false) = false\nRETURN c.name AS name, c.domain AS domain, c.operatingsystem AS os\nORDER BY c.name\nLIMIT 200"
+}

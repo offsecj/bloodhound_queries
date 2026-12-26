@@ -1,0 +1,5 @@
+{
+  "name": "Certificate escalation edges from outside Tier Zero",
+  "description": "Certificates · Critical. BloodHound ADCS edges (ESC1, ESC3, ESC4, and related) that start at a non-Tier Zero principal. Change: ESC1: disable “Supply in the request”, remove Client Authentication if the template is not for logon, require manager approval, and replace broad Enroll with a named group.",
+  "query": "MATCH p = (n:Base)-[:ADCSESC1|ADCSESC3|ADCSESC4|ADCSESC5|ADCSESC6a|ADCSESC6b|ADCSESC9a|ADCSESC9b|ADCSESC10a|ADCSESC10b|ADCSESC13]->()\nWHERE NOT n:Tag_Tier_Zero\nRETURN p\nLIMIT 300"
+}

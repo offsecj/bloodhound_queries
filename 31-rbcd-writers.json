@@ -1,0 +1,5 @@
+{
+  "name": "Who can turn on resource-based delegation",
+  "description": "Delegation · Critical. Non-Tier Zero principals with AddAllowedToAct on a computer. Change: Remove GenericWrite, WriteAccountRestrictions, and the specific RBCD write from ordinary groups.",
+  "query": "MATCH p = (n:Base)-[:AddAllowedToAct]->(c:Computer)\nWHERE NOT n:Tag_Tier_Zero\nRETURN p\nLIMIT 300"
+}

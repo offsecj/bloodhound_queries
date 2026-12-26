@@ -1,0 +1,5 @@
+{
+  "name": "Tier Zero user accounts",
+  "description": "Tier Zero · Info. Every user BloodHound considers Tier Zero, with the password-last-set timestamp BloodHound stored. Change: Separate human admins from service identities. A service that only needs to read a directory should not be a member of a Tier Zero group.",
+  "query": "MATCH (u:User:Tag_Tier_Zero)\nRETURN u.name AS name, u.enabled AS enabled, u.domain AS domain,\n       u.pwdlastset AS pwdLastSet, u.pwdneverexpires AS neverExpires,\n       u.sensitive AS cannotBeDelegated\nORDER BY u.enabled DESC, u.name\nLIMIT 1000"
+}

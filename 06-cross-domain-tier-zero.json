@@ -1,0 +1,5 @@
+{
+  "name": "Tier Zero members that live in another domain",
+  "description": "Tier Zero · Critical. A principal from a different domain is a member of a Tier Zero group. Change: Remove the cross-domain member from the Tier Zero group.",
+  "query": "MATCH p = (n:Base)-[:MemberOf*1..]->(g:Group:Tag_Tier_Zero)\nWHERE n.domain IS NOT NULL\n  AND g.domain IS NOT NULL\n  AND toLower(n.domain) <> toLower(g.domain)\nRETURN p\nLIMIT 200"
+}

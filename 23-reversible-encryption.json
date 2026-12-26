@@ -1,0 +1,5 @@
+{
+  "name": "Passwords stored with reversible encryption",
+  "description": "Kerberos · High. Objects with “store password using reversible encryption”. Change: Clear the flag on the account and on any fine-grained password policy that sets it.",
+  "query": "MATCH (n:Base)\nWHERE n.encryptedtextpwdallowed = true\nRETURN n.name AS name, labels(n) AS kinds, n.enabled AS enabled, n.domain AS domain\nORDER BY n.name\nLIMIT 300"
+}

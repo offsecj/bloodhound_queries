@@ -1,0 +1,5 @@
+{
+  "name": "Constrained delegation with protocol transition",
+  "description": "Delegation · High. Accounts trusted to authenticate for delegation (protocol transition) and the computers they may delegate to. Change: Remove “trusted to authenticate for delegation” unless the service is a documented protocol-transition front end.",
+  "query": "MATCH p = (n:Base {trustedtoauth: true})-[:AllowedToDelegate]->(c)\nWHERE NOT n:Tag_Tier_Zero\nRETURN p\nLIMIT 300"
+}

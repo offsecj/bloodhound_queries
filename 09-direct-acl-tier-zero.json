@@ -1,0 +1,5 @@
+{
+  "name": "Direct control of a Tier Zero object from outside",
+  "description": "Tier Zero · Critical. An ordinary principal has a control right on a Tier Zero user, group, computer, or other object. Change: Delete the access-control entry. Privileged objects should be stamped by AdminSDHolder, not by a delegated help-desk group.",
+  "query": "MATCH p = (n:Base)-[:GenericAll|GenericWrite|WriteDacl|WriteOwner|Owns|AllExtendedRights|ForceChangePassword|AddMember|AddKeyCredentialLink|WriteSPN|WriteAccountRestrictions]->(t:Tag_Tier_Zero)\nWHERE NOT n:Tag_Tier_Zero AND n <> t\nRETURN p\nLIMIT 300"
+}

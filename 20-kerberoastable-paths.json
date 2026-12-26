@@ -1,0 +1,5 @@
+{
+  "name": "Kerberoastable accounts with a path to Tier Zero",
+  "description": "Kerberos · Critical. Enabled SPN accounts that are not managed service accounts and can reach Tier Zero. Change: Rotate the account onto a gMSA or a long random password first, so the ticket stops being a useful secret.",
+  "query": "MATCH (u:User)\nWHERE u.hasspn = true\n  AND u.enabled = true\n  AND NOT u.objectid ENDS WITH '-502'\n  AND coalesce(u.gmsa, false) = false\n  AND coalesce(u.msa, false) = false\nMATCH p = shortestPath((u)-[:AD_ATTACK_PATHS*1..6]->(t:Tag_Tier_Zero))\nWHERE u <> t\nRETURN p\nLIMIT 100"
+}

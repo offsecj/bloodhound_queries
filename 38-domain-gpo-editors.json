@@ -1,0 +1,5 @@
+{
+  "name": "Domain-linked GPOs editable from outside Tier Zero",
+  "description": "Control rights · Critical. The previous finding, restricted to GPOs linked directly on a domain object. Change: Remove the outside editor.",
+  "query": "MATCH p = (n:Base)-[:GenericAll|GenericWrite|WriteDacl|WriteOwner|Owns]->(g:GPO)-[:GPLink]->(:Domain)\nWHERE NOT n:Tag_Tier_Zero\nRETURN p\nLIMIT 200"
+}

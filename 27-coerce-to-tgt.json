@@ -1,0 +1,5 @@
+{
+  "name": "Computers that can be made to authenticate",
+  "description": "Delegation · High. Non-domain-controller computers with a coercion edge toward a domain. Change: Disable the Print Spooler and other unused RPC services that accept an authentication request, especially on servers that also have delegation enabled.",
+  "query": "MATCH p = (c:Computer)-[:CoerceToTGT]->(d:Domain)\nWHERE coalesce(c.isdc, false) = false\nRETURN p\nLIMIT 300"
+}

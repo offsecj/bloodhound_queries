@@ -1,0 +1,5 @@
+{
+  "name": "Who can read LAPS passwords",
+  "description": "Hosts · Medium. Non-Tier Zero principals with ReadLAPSPassword or AllExtendedRights on a computer that has a LAPS password. Change: Grant LAPS read to the admin group for that tier and OU, not to Domain Users or a global help-desk group that also administers servers.",
+  "query": "MATCH p = (n:Base)-[:ReadLAPSPassword|AllExtendedRights]->(c:Computer)\nWHERE c.haslaps = true\n  AND NOT n:Tag_Tier_Zero\nRETURN p\nLIMIT 400"
+}

@@ -1,0 +1,5 @@
+{
+  "name": "Tier Zero sessions on ordinary computers",
+  "description": "Tier Zero · Critical. A Tier Zero user has an interactive or network session on a computer that is not itself Tier Zero. Change: Log the session off and stop using that account on the host.",
+  "query": "MATCH p = (c:Computer)-[:HasSession]->(u:User:Tag_Tier_Zero)\nWHERE NOT c:Tag_Tier_Zero\n  AND coalesce(c.isdc, false) = false\nRETURN p\nLIMIT 300"
+}

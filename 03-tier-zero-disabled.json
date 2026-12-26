@@ -1,0 +1,5 @@
+{
+  "name": "Disabled users still in Tier Zero",
+  "description": "Tier Zero · Medium. Disabled user objects that are still tagged Tier Zero, usually because they remain in a privileged group. Change: Remove the account from Domain Admins, Administrators, and any other privileged group.",
+  "query": "MATCH (u:User:Tag_Tier_Zero)\nWHERE u.enabled = false\nRETURN u.name AS name, u.domain AS domain, u.description AS description\nORDER BY u.name\nLIMIT 300"
+}

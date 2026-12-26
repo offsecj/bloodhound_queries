@@ -1,0 +1,5 @@
+{
+  "name": "Tier Zero accounts that have an SPN",
+  "description": "Kerberos · Critical. The kerberoastable list restricted to accounts that are themselves Tier Zero. Change: Split the identity. The service gets a gMSA with only the rights the service needs. Domain admin stays a separate account with no SPN.",
+  "query": "MATCH (u:User:Tag_Tier_Zero)\nWHERE u.hasspn = true\n  AND u.enabled = true\n  AND NOT u.objectid ENDS WITH '-502'\n  AND coalesce(u.gmsa, false) = false\n  AND coalesce(u.msa, false) = false\nRETURN u.name AS name, u.domain AS domain, u.pwdlastset AS pwdLastSet\nORDER BY u.name\nLIMIT 200"
+}

@@ -1,0 +1,5 @@
+{
+  "name": "Paths from Domain Users to unconstrained member servers",
+  "description": "Delegation · Critical. Shortest path from Domain Users to an enabled non-DC that has unconstrained delegation. Change: Remove unconstrained delegation even if no path is found. If a path is found, remove that control edge as well.",
+  "query": "MATCH (c:Computer)\nWHERE c.unconstraineddelegation = true\n  AND c.enabled = true\n  AND coalesce(c.isdc, false) = false\nMATCH (g:Group)\nWHERE g.objectid ENDS WITH '-513'\n  AND toLower(g.domain) = toLower(c.domain)\nMATCH p = shortestPath((g)-[:AD_ATTACK_PATHS*1..6]->(c))\nWHERE g <> c\nRETURN p\nLIMIT 100"
+}

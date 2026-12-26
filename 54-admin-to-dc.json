@@ -1,0 +1,5 @@
+{
+  "name": "Local admin on a domain controller, from outside Tier Zero",
+  "description": "Hosts · Critical. A principal BloodHound does not consider Tier Zero is AdminTo a domain controller. Change: Remove the principal from Administrators on the domain controller.",
+  "query": "MATCH p = (n:Base)-[:AdminTo]->(c:Computer)\nWHERE c.isdc = true\n  AND NOT n:Tag_Tier_Zero\nRETURN p\nLIMIT 100"
+}

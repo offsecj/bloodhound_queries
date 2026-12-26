@@ -1,0 +1,5 @@
+{
+  "name": "Principals that are local admin on many computers",
+  "description": "Hosts · High. Non-Tier Zero users, groups, and computers that are AdminTo at least eight computers. Change: Split local admin by tier and by site. Workstation support should not be local admin on servers.",
+  "query": "MATCH (n:Base)-[:AdminTo]->(c:Computer)\nWHERE NOT n:Tag_Tier_Zero\n  AND (n:User OR n:Group OR n:Computer)\nWITH n, count(DISTINCT c) AS hosts\nWHERE hosts >= 8\nRETURN n.name AS principal, labels(n) AS kinds, hosts\nORDER BY hosts DESC\nLIMIT 50"
+}

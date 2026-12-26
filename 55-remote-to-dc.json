@@ -1,0 +1,5 @@
+{
+  "name": "RDP, PowerShell remoting, or DCOM to a domain controller",
+  "description": "Hosts · High. Non-Tier Zero principals with CanRDP, CanPSRemote, or ExecuteDCOM against a domain controller. Change: Remove the remote rights from ordinary groups.",
+  "query": "MATCH p = (n:Base)-[:CanRDP|CanPSRemote|ExecuteDCOM]->(c:Computer)\nWHERE c.isdc = true\n  AND NOT n:Tag_Tier_Zero\nRETURN p\nLIMIT 200"
+}

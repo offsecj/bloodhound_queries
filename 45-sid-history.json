@@ -1,0 +1,5 @@
+{
+  "name": "Users that still carry SID history",
+  "description": "Trusts · High. Users with the SID-history flag, plus any HasSIDHistory edge the collector resolved. Change: Clear sidHistory with the supported migration tooling once the old SIDs are no longer needed.",
+  "query": "MATCH (u:User)\nWHERE coalesce(u.hassidhistory, false) = true\nOPTIONAL MATCH (u)-[:HasSIDHistory]->(x)\nRETURN u.name AS user, u.domain AS domain, x.name AS resolvesTo\nLIMIT 300"
+}

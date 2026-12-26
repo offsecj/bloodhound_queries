@@ -1,0 +1,5 @@
+{
+  "name": "Domains that let users create computer accounts",
+  "description": "Trusts · Medium. Domains whose ms-DS-MachineAccountQuota is greater than zero. Change: Set ms-DS-MachineAccountQuota to 0.",
+  "query": "MATCH (d:Domain)\nWHERE toInteger(d.machineaccountquota) > 0\nRETURN d.name AS domain, d.machineaccountquota AS quota\nLIMIT 50"
+}

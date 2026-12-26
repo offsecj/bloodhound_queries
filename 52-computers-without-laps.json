@@ -1,0 +1,5 @@
+{
+  "name": "Enabled computers with no LAPS password",
+  "description": "Hosts · Medium. Enabled computers that are not domain controllers and do not have a LAPS password recorded. Change: Deploy Windows LAPS to the OU and confirm a password appears for a pilot host.",
+  "query": "MATCH (c:Computer)\nWHERE c.enabled = true\n  AND coalesce(c.isdc, false) = false\n  AND coalesce(c.haslaps, false) = false\nRETURN c.name AS name, c.domain AS domain, c.operatingsystem AS os\nORDER BY c.domain, c.name\nLIMIT 1000"
+}

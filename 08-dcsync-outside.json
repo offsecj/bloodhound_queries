@@ -1,0 +1,5 @@
+{
+  "name": "Directory replication rights held outside Tier Zero",
+  "description": "Tier Zero · Critical. A principal that is not Tier Zero holds DCSync, GenericAll, AllExtendedRights, WriteDacl, or Owns on a domain object. Change: Remove Replicating Directory Changes and Replicating Directory Changes All from any principal that is not a domain controller or a documented sync account.",
+  "query": "MATCH p = (n:Base)-[:DCSync|GenericAll|AllExtendedRights|WriteDacl|Owns]->(d:Domain)\nWHERE NOT n:Tag_Tier_Zero\n  AND NOT (n:Computer AND coalesce(n.isdc, false) = true)\nRETURN p\nLIMIT 200"
+}

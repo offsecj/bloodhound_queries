@@ -1,0 +1,5 @@
+{
+  "name": "Shortest paths from Domain Users to Tier Zero",
+  "description": "Tier Zero · Critical. The shortest attack-path from each Domain Users group to a Tier Zero object. Change: Open the shortest path and remove the earliest edge that is not an accepted admin relationship.",
+  "query": "MATCH (g:Group)\nWHERE g.objectid ENDS WITH '-513'\nMATCH p = shortestPath((g)-[:AD_ATTACK_PATHS*1..6]->(t:Tag_Tier_Zero))\nWHERE g <> t\nRETURN p\nLIMIT 100"
+}

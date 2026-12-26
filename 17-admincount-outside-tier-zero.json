@@ -1,0 +1,5 @@
+{
+  "name": "adminCount set on accounts that are not Tier Zero",
+  "description": "Account hygiene · High. Enabled users with adminCount that BloodHound does not currently place in Tier Zero. Change: For each account, list its groups. If it is still privileged, tag it Tier Zero and review its logon rights.",
+  "query": "MATCH (u:User)\nWHERE u.enabled = true\n  AND coalesce(u.admincount, false) = true\n  AND NOT u:Tag_Tier_Zero\nRETURN u.name AS name, u.domain AS domain, u.description AS description, u.pwdlastset AS pwdLastSet\nORDER BY u.name\nLIMIT 300"
+}
